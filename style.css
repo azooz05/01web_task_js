@@ -1,159 +1,337 @@
- * {
-            box-sizing: border-box;
-        }
 
-        body {
-            font-family: Tahoma, Arial, sans-serif;
-            background: linear-gradient(135deg, #eef2ff, #dbeafe);
-            min-height: 100vh;
-            margin: 0;
-            padding: 40px 15px;
-            
-        }
+/* =========================
+   General Settings
+========================= */
 
-        .container {
-            max-width: 650px;
-            margin: auto;
-            background: #111A2B;
-            padding: 30px;
-            border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-        }
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-        h1 {
-            text-align: center;
-            color: #ffffff;
-        }
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #eef2ff, #dbeafe);
+    min-height: 100vh;
+    padding: 40px 20px;
+    color: #1e293b;
+}
 
-        .subtitle {
-            text-align: center;
-            color: #9AA4B2;
-            margin-bottom: 25px;
-        }
+/* =========================
+   Main Container
+========================= */
 
-        .input-group {
-            display: flex;
-            gap: 10px;
-            margin-bottom: 20px;
-        }
+.container {
+    width: 100%;
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 35px;
+    background-color: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.08);
+}
 
-        input {
-            flex: 1;
-            padding: 13px;
-            border: 1px solid #ddd;
-            border-radius: 10px;
-            font-size: 15px;
-            outline: none;
-        }
+/* =========================
+   Heading
+========================= */
 
-        input:focus {
-            border-color: #3DFF8B;
-        }
+h1 {
+    text-align: center;
+    color: #3549a0;
+    font-size: 32px;
+    margin-bottom: 12px;
+}
 
-        button {
-            border: none;
-            padding: 11px 16px;
-            border-radius: 9px;
-            cursor: pointer;
-            font-weight: bold;
-        }
+.subtitle {
+    text-align: center;
+    color: #64748b;
+    font-size: 16px;
+    margin-bottom: 30px;
+}
 
-        .add-btn {
-            background: #9AA4B2;
-            color: #ffffff;
-            transition: 0.3s;
-        }
+/* =========================
+   Input Section
+========================= */
 
-        .add-btn:hover{
-            background-color: #3DFF8B;
-            color: black;
-        }
+.input-group {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 25px;
+}
 
-        .filters {
-            display: flex;
-            gap: 8px;
-            margin-bottom: 20px;
-        }
+input[type="text"] {
+    flex: 1;
+    min-width: 0;
+    padding: 14px 16px;
+    border: 1px solid #dbe2ee;
+    border-radius: 10px;
+    font-size: 15px;
+    outline: none;
+    transition: 0.3s;
+}
 
-        .filter-btn {
-            background: #3DFF8B;
-            color: black;
-            transition: 0.4s;
-            width: 20%;
-        }
-        .filter-btn:hover{
-            transform: translatey(-20%);
-        }
+input[type="text"]:focus {
+    border-color: #536dca;
+    box-shadow: 0 0 0 3px rgba(83, 109, 202, 0.1);
+}
 
-        .filter-btn.active {
-            background: #9AA4B2;
-            color: white;
-        }
+button {
+    border: none;
+    border-radius: 10px;
+    padding: 12px 18px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
 
-        ul {
-            list-style: none;
-            padding: 0;
-        }
+button:hover {
+    transform: translateY(-2px);
+    opacity: 0.9;
+}
 
-        .task {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding: 14px;
-            margin-bottom: 10px;
-            border: 1px solid #eee;
-            border-radius: 12px;
-        }
+.add-btn {
+    background-color: #4258b8;
+    color: white;
+    white-space: nowrap;
+}
 
-        .task span {
-            flex: 1;
-            color: #999;
-            overflow-wrap: anywhere;
-        }
+/* =========================
+   Filter Buttons
+========================= */
 
-        .task.done span {
-            text-decoration: line-through;
-            color: #999;
-        }
+.filters {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+}
 
-        .edit-btn {
-            background: #e8ecff;
-            color: #3549a0;
-            transition: 0.3s;
-        }
+.filter-btn {
+    background-color: #edf0ff;
+    color: #3549a0;
+}
 
-        .edit-btn:hover{
-            transform: translateY(-10%);
-        }
+.filter-btn.active {
+    background-color: #4258b8;
+    color: white;
+}
 
-        .delete-btn {
-            background: #ffe8e8;
-            color: #c62828;
-        }
+/* =========================
+   Tasks List
+========================= */
 
-        .delete-btn:hover{
-            transform: translateY(-10%);
-        }
+ul {
+    list-style: none;
+}
 
-        .empty {
-            text-align: center;
-            color: #999;
-            padding: 20px;
-        }
+.task {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px;
+    margin-bottom: 12px;
+    background-color: #f8fafc;
+    border: 1px solid #edf0f5;
+    border-radius: 12px;
+    transition: 0.3s;
+}
 
-        .counter {
-            border-top: 1px solid #eee;
-            padding-top: 15px;
-            color: #777;
-            font-size: 14px;
-        }
+.task:hover {
+    background-color: #f1f5ff;
+}
 
-        @media (max-width: 480px) {
-            .input-group {
-                flex-direction: column;
-            }
+.task span {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    font-size: 15px;
+}
 
-            .task {
-                flex-wrap: wrap;
-            }
-        }
+.task input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    accent-color: #4258b8;
+    flex-shrink: 0;
+}
+
+/* Completed Task */
+
+.task.done span {
+    text-decoration: line-through;
+    color: #94a3b8;
+}
+
+/* =========================
+   Edit & Delete Buttons
+========================= */
+
+.edit-btn {
+    background-color: #e8ecff;
+    color: #3549a0;
+}
+
+.delete-btn {
+    background-color: #ffe8e8;
+    color: #c62828;
+}
+
+.edit-btn:hover {
+    background-color: #d9e0ff;
+}
+
+.delete-btn:hover {
+    background-color: #ffd5d5;
+}
+
+/* =========================
+   Empty Message
+========================= */
+
+.empty {
+    text-align: center;
+    color: #94a3b8;
+    padding: 25px 10px;
+    font-size: 15px;
+}
+
+/* =========================
+   Counter
+========================= */
+
+.counter {
+    border-top: 1px solid #edf0f5;
+    padding-top: 18px;
+    margin-top: 20px;
+    color: #64748b;
+    font-size: 14px;
+}
+
+/* =========================
+   Tablet Responsive
+   768px - 1024px
+========================= */
+
+@media screen and (max-width: 1024px) {
+
+    body {
+        padding: 30px 20px;
+    }
+
+    .container {
+        max-width: 650px;
+        padding: 30px;
+    }
+
+    h1 {
+        font-size: 29px;
+    }
+
+}
+
+/* =========================
+   Mobile Responsive
+   481px - 767px
+========================= */
+
+@media screen and (max-width: 767px) {
+
+    body {
+        padding: 25px 15px;
+    }
+
+    .container {
+        padding: 25px 20px;
+        border-radius: 16px;
+    }
+
+    h1 {
+        font-size: 26px;
+    }
+
+    .subtitle {
+        font-size: 14px;
+    }
+
+    .input-group {
+        flex-direction: column;
+    }
+
+    .input-group input {
+        width: 100%;
+    }
+
+    .add-btn {
+        width: 100%;
+    }
+
+    .filters {
+        gap: 8px;
+    }
+
+    .filter-btn {
+        flex: 1;
+        padding: 10px 8px;
+        font-size: 13px;
+    }
+
+    .task {
+        padding: 12px;
+        gap: 8px;
+    }
+
+    .task span {
+        font-size: 14px;
+    }
+
+    .edit-btn,
+    .delete-btn {
+        padding: 9px 11px;
+        font-size: 12px;
+    }
+
+}
+
+/* =========================
+   Small Mobile
+   480px and below
+========================= */
+
+@media screen and (max-width: 480px) {
+
+    body {
+        padding: 15px 10px;
+    }
+
+    .container {
+        padding: 22px 14px;
+    }
+
+    h1 {
+        font-size: 23px;
+    }
+
+    .subtitle {
+        font-size: 13px;
+        margin-bottom: 22px;
+    }
+
+    .task {
+        flex-wrap: wrap;
+    }
+
+    .task span {
+        font-size: 13px;
+    }
+
+    .edit-btn,
+    .delete-btn {
+        padding: 8px 10px;
+    }
+
+    .counter {
+        font-size: 12px;
+    }
+
+}
