@@ -110,11 +110,13 @@ button:hover {
 .filter-btn {
     background-color: #edf0ff;
     color: #3549a0;
+    width: 30%;
 }
 
 .filter-btn.active {
     background-color: #4258b8;
     color: white;
+    width: 30%;
 }
 
 /* =========================
